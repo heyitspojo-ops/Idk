@@ -1,6 +1,6 @@
 // The Prehistoric Picture Show: Hatzegopteryx. Saturday-morning TV cartoon made of drawn cels (art/, OpenAI images)
 // animated the limited-animation way: held drawings that hop, pop, swap and squash; punchy stand camera; old-film crackle.
-import { loadToonFonts, toonCanvas, textures, setClock, twos, seg, eo, popIn, lerp, TAU, text, weave, oldFilm, irisClip, speedLines, sparkle } from '../../bucket-shared/toon2d.js';
+import { loadToonFonts, toonCanvas, textures, setClock, twos, seg, eo, popIn, lerp, TAU, text, weave, oldFilm, irisClip, speedLines, sparkle, tvStatic, crt } from '../../bucket-shared/toon2d.js';
 import { HB, tape, burst, caption, title, plaque } from '../../bucket-shared/toon-hb.js';
 import { cels, split, draw, backdrop } from '../../bucket-shared/cutout.js';
 import { CUTS, DURATION, M, CAPS } from './timeline.js';
@@ -156,7 +156,9 @@ window.renderFrame = t => {
   frame(tt);
   let cap = null; for (const [at, s] of CAPS) if (tt >= at) cap = s;
   if (cap) caption(ctx, cap, 1700);
-  if (t > M.irisOut[0]) { irisClip(ctx, 450, 1000, lerp(1400, 0, eo(seg(t, M.irisOut[0], M.irisOut[1]))), true); ctx.fillStyle = '#0E0A08'; ctx.fillRect(-60, -60, W + 120, H + 120); ctx.restore(); }
   ctx.restore();
-  begin(); oldFilm(ctx, W, H, t, 0.75);
+  begin(); oldFilm(ctx, W, H, t, 0.6); tvStatic(ctx, W, H, t, 1 + 3 * Math.max(0, 1 - t / 0.7) + 3 * seg(t, M.tvOff[0] - 0.3, M.tvOff[0]));
+  if (t < M.tvOn[1]) crt(ctx, W, H, seg(t, ...M.tvOn));
+  if (t > M.tvOff[0]) crt(ctx, W, H, seg(t, ...M.tvOff), true);
+  if (t > M.tvOff[1] + 0.12) { begin(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
 };

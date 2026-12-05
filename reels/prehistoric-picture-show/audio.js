@@ -1,0 +1,53 @@
+// Sound for "The Prehistoric Picture Show": Andrew's VO through the vintage TV filter, a brassy 60s cartoon band,
+// cartoon SFX on the beats in timeline.js, an old-TV on/off and a light crackle bed. Times are reel seconds.
+import { DURATION, M } from './timeline.js';
+
+const land = t => [['woodblock', t, { gain: 0.5, pitch: 0.8 }]];
+export default {
+  duration: DURATION,
+  vo: { file: 'audio/prehistoric-picture-show-vo-vintage.wav', gain: 1.0 },
+  music: {
+    bpm: 132, key: 'C', gain: 0.32, duck: 0.65,
+    sections: [
+      { from: 0.15, to: 3.0, style: 'fanfare' },
+      { from: 3.0, to: 16.6, style: 'saturday' },
+      { from: 16.6, to: 30.45, style: 'saturday', key: 'F' },
+      { from: 30.45, to: 36.2, style: 'saturday', key: 'G' },
+      { from: 36.2, to: 42.45, style: 'sneak', key: 'D' },
+      { from: 42.45, to: 46.4, style: 'saturday' },
+      { from: 46.4, to: 47.6, style: 'tada' },
+    ],
+  },
+  sfx: [
+    ['tvon', 0.0, { gain: 0.6 }], ['crackle', 0, { dur: DURATION, gain: 0.5 }],
+    ['whoosh', M.fly[0], { dur: 1.2, gain: 0.35 }], ['cymbal', M.slam, { gain: 0.3 }],
+    ['boing', M.beak + 0.1, { gain: 0.45, pitch: 1.2 }], ['xylorun', M.showWord, { gain: 0.4 }],
+    ['whoosh', 5.2, { dur: 0.3, gain: 0.3 }],
+    ['sparkle', M.alive, { gain: 0.4 }], ['boing', M.alive + 0.05, { gain: 0.4 }],
+    ['slidewhistle', M.stretch, { dur: 0.35, gain: 0.3 }],
+    ['whoosh', M.whip, { dur: 0.25, gain: 0.35 }], ['ding', M.island, { gain: 0.35 }],
+    ['whoosh', 11.6, { dur: 0.3, gain: 0.25 }],
+    ...M.frags.flatMap(t => [['pop', t - 0.3, { gain: 0.4 }], ...land(t)]),
+    ['whoosh', M.paper[0], { dur: 0.4, gain: 0.4 }], ['slap', M.paper[0] + 0.35, { gain: 0.5 }], ['whoosh', M.paper[1], { dur: 0.25, gain: 0.3 }],
+    ['woodblock', M.skullW, { gain: 0.4 }], ['woodblock', M.humerus, { gain: 0.4, pitch: 1.2 }],
+    ['slidewhistle', M.walkIn[0], { dur: 0.3, gain: 0.3 }], ['slam', M.walkIn[1] + 0.1, { gain: 0.4 }],
+    ['whoosh', M.wingspan, { dur: 0.4, gain: 0.35 }], ['slidewhistle', M.wingspan + 0.2, { dur: 1.1, gain: 0.25 }], ['ding', M.twelve, { gain: 0.35 }],
+    ['whoosh', M.closeUp, { dur: 0.25, gain: 0.3 }], ['slidewhistle', M.skull, { dur: 0.9, gain: 0.22 }],
+    ['hit', M.three, { gain: 0.5 }], ['boing', M.scare, { gain: 0.5, pitch: 1.6 }], ['slidewhistle', M.scare + 0.05, { dur: 0.3, gain: 0.3 }], ['cymbal', M.scare, { gain: 0.3 }],
+    ['whoosh', 22.0, { dur: 0.3, gain: 0.25 }], ['pop', M.most, { gain: 0.3 }],
+    ['slidewhistle', M.hopOn[0], { dur: 0.3, gain: 0.3 }], ['slam', M.hopOn[1], { gain: 0.45 }], ['squeak', M.notThis + 0.1, { dur: 0.3, rate: 10, gain: 0.25 }],
+    ['sparkle', M.flex, { gain: 0.4 }], ['boing', M.flex, { gain: 0.35, pitch: 0.8 }],
+    ['pop', M.xray, { gain: 0.4 }], ['pop', M.xray + 0.35, { gain: 0.4, pitch: 1.2 }],
+    ['whoosh', 30.45, { dur: 0.3, gain: 0.25 }], ['whoosh', M.xrayNeck[0], { dur: 0.3, gain: 0.3 }], ['ding', M.eme, { gain: 0.35 }], ['sparkle', M.eme + 0.05, { gain: 0.3 }],
+    ['pop', M.halfSign, { gain: 0.35 }], ['whoosh', M.xrayNeck[1], { dur: 0.3, gain: 0.25 }],
+    ['slidewhistle', M.rocks[0], { dur: 0.25, up: false, gain: 0.3 }], ['crack', M.rocks[0] + 0.25, { gain: 0.6 }], ['clang', M.rocks[0] + 0.25, { gain: 0.25, pitch: 0.5 }],
+    ['slidewhistle', M.rocks[1] - 0.25, { dur: 0.25, up: false, gain: 0.3 }], ['bonk', M.rocks[1], { gain: 0.7 }], ['cymbal', M.rocks[1], { gain: 0.3 }],
+    ['whoosh', 36.2, { dur: 0.3, gain: 0.4 }],
+    ...Array.from({ length: 9 }, (_, i) => ['woodblock', M.sneak[0] + i * 0.15, { gain: 0.25, pitch: i % 2 ? 1.3 : 1.1 }]),
+    ['hit', M.top, { gain: 0.6 }], ['cymbal', M.top, { gain: 0.35 }], ['timpani', M.top - 0.5, { dur: 0.5, gain: 0.35 }],
+    ['scratch', M.run, { dur: 0.9, rate0: 16, rate1: 20, gain: 0.25 }], ['whoosh', M.run, { dur: 0.8, gain: 0.4 }], ['boing', M.run, { gain: 0.3, pitch: 1.4 }],
+    ['whoosh', 42.45, { dur: 0.3, gain: 0.3 }], ['slidewhistle', M.popIn - 0.3, { dur: 0.3, gain: 0.3 }], ['boing', M.popIn, { gain: 0.4 }],
+    ['whoosh', M.logo, { dur: 0.5, gain: 0.35 }], ['timpani', M.logo, { dur: 0.35, gain: 0.35 }], ['chirp', M.wink, { gain: 0.3, pitch: 1.3 }],
+    ['static', M.tvOff[0] - 0.3, { dur: 0.4, gain: 0.25 }], ['tvoff', M.tvOff[0], { gain: 0.55 }],
+  ],
+};

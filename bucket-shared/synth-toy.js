@@ -10,7 +10,7 @@
 //   | 'sneak' (staccato minor tuba + bongos) | 'tada' (brass 'ta-daaa' button).
 // SFX: pop, chirp, slam, whoosh, scratch, splash, bubbles, squish, cheer, ding, sparkle, wahwah, steps, hit,
 //      splat, plop, fart ({ dur, wet }), gag, coo, squeak ({ dur, rate }), slap, rev, clang, rumble ({ dur }),
-//      slidewhistle ({ dur, up }), timpani ({ dur } roll), woodblock, cymbal, bonk, crack, xylorun ({ down }), crackle ({ dur } film/record bed),
+//      tvon, tvoff, static ({ dur }) (old TV set), slidewhistle ({ dur, up }), timpani ({ dur } roll), woodblock, cymbal, bonk, crack, xylorun ({ down }), crackle ({ dur } film/record bed),
 //      engine ({ dur, from, to } Hz), hiss ({ dur }), boing ({ pitch }), flush ({ dur }), bang, meow ({ pitch, dur }), bell ({ pitch }), snore ({ dur }), saw ({ dur }).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -175,6 +175,12 @@ export const SFX = {
   saw: ({ dur = 1.5 } = {}) => { const b = buf(dur); let ph = 0;
     for (let i = 0; i < b.length; i++) { const t = i / SR; ph += TAU * (900 + 120 * Math.sin(TAU * 13 * t)) / SR;
       b[i] = ((((ph / TAU) % 1) * 2 - 1) * 0.35 + noise() * 0.15) * Math.min(1, t / 0.05) * Math.min(1, (dur - t) / 0.1); } return b; },
+  static: ({ dur = 0.6 } = {}) => { const b = buf(dur); let prev = 0; for (let i = 0; i < b.length; i++) { const t = i / SR, n = noise(); b[i] = (n - prev * 0.3) * 0.6 * Math.min(1, t / 0.01) * Math.min(1, (dur - t) / 0.15); prev = n; } return b; },
+  tvon: () => { const b = buf(1.2); mixInto(b, noiseBurst(0.05, 0.9, 80, true), 0.9, 0); // relay click, then a rising whine + hum
+    for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] += (Math.sin(TAU * 15700 * t) * 0.05 * Math.exp(-t * 2) + Math.sin(TAU * 60 * t) * 0.25 * Math.min(1, t / 0.2) * Math.exp(-t * 2.5)) * Math.min(1, t / 0.03); }
+    return mixInto(b, SFX.static({ dur: 0.7 }), 0.5, 0.05); },
+  tvoff: () => { const b = buf(0.9); let ph = 0; for (let i = 0; i < b.length; i++) { const t = i / SR; ph += TAU * (1800 * Math.exp(-t * 6) + 60) / SR; b[i] = Math.sin(ph) * 0.4 * Math.exp(-t * 3.5); }
+    return mixInto(b, noiseBurst(0.08, 0.9, 60, true), 0.8, 0); },
   slidewhistle: ({ dur = 0.6, up = true } = {}) => { const b = buf(dur); let ph = 0;
     for (let i = 0; i < b.length; i++) { const t = i / SR, x = t / dur, f = up ? 500 * 4 ** x : 2000 / 4 ** x; ph += TAU * f * (1 + 0.01 * Math.sin(TAU * 7 * t)) / SR;
       b[i] = (Math.sin(ph) + 0.04 * noise()) * 0.45 * Math.min(1, t / 0.03) * Math.min(1, (dur - t) / 0.05); } return b; },

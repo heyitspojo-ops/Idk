@@ -384,3 +384,34 @@ export function speedLines(ctx, W, H, t, k = 1, color = 'rgba(43,36,32,0.55)') {
   for (let i = 0; i < 26; i++) { const y = R() * H, l = (200 + R() * 700) * k, x = R() * W - l / 2, h = 3 + R() * 7; ctx.fillRect(x, y, l, h); }
   ctx.restore();
 }
+// Old TV look: static snow, scanlines, a slow rolling bar, an occasional horizontal tear. k 0..1 strength.
+let SNOW = null;
+export function tvStatic(ctx, W, H, t, k = 1) {
+  if (!SNOW) SNOW = Array.from({ length: 6 }, (_, n) => { const c = new OffscreenCanvas(270, 480), g = c.getContext('2d'), im = g.createImageData(270, 480), R = rng(n * 31 + 5);
+    for (let i = 0; i < im.data.length; i += 4) { const v = R() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return c; });
+  const f = Math.floor(t * 24);
+  ctx.save(); ctx.setTransform(ctx.getTransform().a, 0, 0, ctx.getTransform().d, 0, 0); ctx.imageSmoothingEnabled = false;
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.16 * k; ctx.drawImage(SNOW[f % 6], 0, 0, W, H);          // snow
+  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.22 * k; ctx.fillStyle = '#000';                       // scanlines
+  for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1.5);
+  ctx.globalCompositeOperation = 'screen'; const ry = ((t * 0.35) % 1.3 - 0.15) * H;                                    // rolling bar
+  const g = ctx.createLinearGradient(0, ry - 140, 0, ry + 140); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,240,${0.07 * k})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, ry - 140, W, 280);
+  ctx.restore();
+  if (hash(f, 77, 1) < 0.07 * k) { // tear: shift a band sideways for a frame
+    const y = hash(f, 77, 2) * H, h = 20 + hash(f, 77, 3) * 70, dx = (hash(f, 77, 4) - 0.5) * 40, c = ctx.canvas, s = c.width / W;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(c, 0, y * s, c.width, h * s, dx * s, y * s, c.width, h * s); ctx.restore();
+  }
+}
+// CRT power on/off: squeeze the finished frame. on: u 0..1 (dot -> line -> full), off: u 0..1 (full -> line -> dot -> black).
+let CRT = null;
+export function crt(ctx, W, H, u, off = false) {
+  const c = ctx.canvas; if (!CRT || CRT.width !== c.width) CRT = new OffscreenCanvas(c.width, c.height);
+  const g = CRT.getContext('2d'); g.clearRect(0, 0, c.width, c.height); g.drawImage(c, 0, 0);
+  const p = off ? 1 - u : u, sx = clamp(p / 0.25), sy = clamp((p - 0.25) / 0.75), cx = c.width / 2, cy = c.height / 2;
+  const w = c.width * Math.max(0.004, sx), h = Math.max(c.height * 0.003, c.height * eo(sy));
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.filter = `brightness(${1 + 2.5 * (1 - sy)})`; ctx.drawImage(CRT, cx - w / 2, cy - h / 2, w, h); ctx.filter = 'none';
+  if (sy < 1) { ctx.globalCompositeOperation = 'screen'; const gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, 30) * 0.6); gl.addColorStop(0, `rgba(230,240,255,${0.9 * (1 - sy)})`); gl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, c.width, c.height); }
+  ctx.restore();
+}

@@ -27,7 +27,7 @@ export const M = {
 };
 // cartoon business (Saturday-morning cut)
 Object.assign(M, { fly: [0.9, 2.1], alive: 7.44, stretch: 9.12, whip: 10.1, paper: [13.45, 14.95], walkIn: [16.6, 16.95], closeUp: 19.3, scare: 20.62,
-  hopOn: [25.0, 25.3], flex: 27.44, xray: 28.06, xrayNeck: [30.7, 33.3], halfSign: 33.6, rocks: [34.85, 35.3], sneak: [37.6, 38.9], run: 40.1, popIn: 42.62, wink: 45.9 });
+  hopOn: [25.0, 25.3], flex: 27.44, xray: 28.06, xrayNeck: [30.7, 33.3], halfSign: 33.6, rocks: [34.85, 35.3], sneak: [37.6, 38.9], run: 40.1, popIn: 42.62, wink: 45.9, tvOn: [0, 0.45], tvOff: [47.45, 48.1] });
 // camera shake / bump on these
 M.hits = [M.slam, M.beak, M.alive, ...M.frags, M.paper[0] + 0.35, M.twelve, M.scare, M.hopOn[1], M.flex, M.eme, 35.1, M.rocks[1], M.top, M.run, M.popIn, M.logo + 0.35];
 
