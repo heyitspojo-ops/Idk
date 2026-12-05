@@ -1,0 +1,4 @@
+model: gpt-image-2
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, moody limited palette, no outlines, flat graphic depth layers. Empty scene: no characters, no animals, no people, no text. Vertical composition. A spooky prehistoric island at night: deep purple and indigo sky with a huge glowing full moon in the upper middle, wisps of cloud, silhouetted jagged cliffs and twisted prehistoric trees (cycads, ferns) framing the sides, low mist over a dark lagoon, a flat open rocky ledge in the lower third where characters can stand. Mysterious and fun, not scary.

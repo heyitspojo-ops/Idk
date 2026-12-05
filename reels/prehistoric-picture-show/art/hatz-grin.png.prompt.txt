@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: ['reels/prehistoric-picture-show/art/hatz-sheet.png']
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style: clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone. The same character as in the reference model sheet (match design, colours, head, beak, crest, eyebrows exactly): Hatzegopteryx the pterosaur, full body, side view facing RIGHT, standing on all fours on folded wings and hind legs. IMPORTANT anatomy: a VERY SHORT, THICK, muscular neck, the big heavy head sits close to the shoulders, beefy stocky body. Big confident grin, one eyebrow raised. Single character, transparent background, no ground shadow, no text.
