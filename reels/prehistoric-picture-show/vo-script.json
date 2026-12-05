@@ -1,0 +1,90 @@
+{
+ "engine": "elevenlabs",
+ "voice_id": "p0Gik0TBCfzjohLCb7Mr",
+ "model": "eleven_v3",
+ "stability": 0.0,
+ "gap": 0.25,
+ "cache": "audio/takes/prehistoric-picture-show",
+ "lines": [
+  {
+   "id": 1,
+   "at": 0.5,
+   "tempo": 1.05,
+   "parts": [
+    {
+     "t": "[booming] [dramatic] Live from sixty-six million years ago... it's THE PREHISTORIC PICTURE SHOW!"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[excited] Welcome, fossil fans! Today: Hat-seg-OP-ter-ix tham-BEE-ma, a giant azh-DAR-kid from HAT-seg Island!"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[excited] BOO-fe-toe and colleagues named it in two thousand two, from a few skull and humerus fragments."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[amazed] Its wingspan reached ten to twelve metres, and its skull may have been THREE metres long!"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[excited] Most big azh-DAR-kids had light, slender skulls. [dramatic] Not this one! Broad and heavy, with big muscle scars, and spongy bones, not hollow!"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[excited] Neck vertebra E M E three fifteen shows its neck was half as long as its cousins', and built for heavy loads!"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "at": 0,
+   "tempo": 1.15,
+   "parts": [
+    {
+     "t": "[dramatic] With no big predatory dinosaurs on the island, it may have been the TOP predator, stalking dwarf titanosaurs on foot!"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "at": 0,
+   "tempo": 1.12,
+   "parts": [
+    {
+     "t": "[cheerful] That's our show! Keep digging, and see you next time on [booming] THE PREHISTORIC PICTURE SHOW!"
+    }
+   ]
+  }
+ ]
+}

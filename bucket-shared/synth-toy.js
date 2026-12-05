@@ -5,9 +5,12 @@
 // audio.js default-exports a spec:
 //   { duration, vo: { file, gain }, music: { bpm, key, gain, duck, sections: [{ from, to, style, key? }] },
 //     sfx: [[name, time, { gain, pan, ...args }], ...] }
-// Music styles: 'bouncy' | 'party' | 'march' | 'sad' | 'bright' | 'end'.
+// Music styles: 'bouncy' | 'party' | 'march' | 'sad' | 'bright' | 'end'
+//   1960s TV-cartoon band: 'fanfare' (timpani roll + brass call) | 'saturday' (oom-pah tuba, brass stabs, xylophone, bongos)
+//   | 'sneak' (staccato minor tuba + bongos) | 'tada' (brass 'ta-daaa' button).
 // SFX: pop, chirp, slam, whoosh, scratch, splash, bubbles, squish, cheer, ding, sparkle, wahwah, steps, hit,
 //      splat, plop, fart ({ dur, wet }), gag, coo, squeak ({ dur, rate }), slap, rev, clang, rumble ({ dur }),
+//      slidewhistle ({ dur, up }), timpani ({ dur } roll), woodblock, cymbal, bonk, crack, xylorun ({ down }), crackle ({ dur } film/record bed),
 //      engine ({ dur, from, to } Hz), hiss ({ dur }), boing ({ pitch }), flush ({ dur }), bang, meow ({ pitch, dur }), bell ({ pitch }), snore ({ dur }), saw ({ dur }).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,6 +60,28 @@ export function clap() {
     b[i] = hp * env * 0.6; }
   return b;
 }
+export function brass(f, dur = 0.3, bright = 1) {
+  // sawtooth stack through a "lip" filter that opens fast and closes (a brass stab)
+  const b = buf(dur); let lp = 0, ph1 = 0, ph2 = 0;
+  for (let i = 0; i < b.length; i++) { const t = i / SR, vib = 1 + 0.004 * Math.sin(TAU * 5.5 * t) * Math.min(1, t / 0.25);
+    ph1 += f * vib / SR; ph2 += f * 1.004 * vib / SR;
+    const saw = ((ph1 % 1) * 2 - 1) + ((ph2 % 1) * 2 - 1) * 0.7, open = (0.05 + 0.3 * bright * Math.exp(-t * 9)) * Math.min(1, t / 0.02 + 0.2);
+    lp += open * (saw - lp);
+    b[i] = lp * 0.55 * Math.min(1, t / 0.012) * Math.min(1, (dur - t) / 0.04); }
+  return b;
+}
+export function tuba(f, dur = 0.3) {
+  const b = buf(dur); let lp = 0, ph = 0;
+  for (let i = 0; i < b.length; i++) { const t = i / SR; ph += f / SR; lp += 0.06 * (((ph % 1) * 2 - 1) - lp);
+    b[i] = (lp * 1.4 + Math.sin(TAU * ph) * 0.5) * Math.min(1, t / 0.015) * Math.min(1, (dur - t) / 0.03); }
+  return b;
+}
+export const xylo = (f, dur = 0.35) => { const b = buf(dur);
+  for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = (Math.sin(TAU * f * t) + 0.5 * Math.sin(TAU * f * 3.93 * t) * Math.exp(-t * 30)) * Math.exp(-t * 14) * Math.min(1, t / 0.001); }
+  return b; };
+export const bongo = (hi = 1) => { const b = buf(0.18);
+  for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = Math.sin(TAU * (hi ? 330 : 220) * (1 + 0.3 * Math.exp(-t * 40)) * t) * Math.exp(-t * 22); }
+  return b; };
 export function pad(freqs, dur) {
   const b = buf(dur); let lp = 0;
   for (let i = 0; i < b.length; i++) { const t = i / SR; let s = 0;
@@ -150,6 +175,25 @@ export const SFX = {
   saw: ({ dur = 1.5 } = {}) => { const b = buf(dur); let ph = 0;
     for (let i = 0; i < b.length; i++) { const t = i / SR; ph += TAU * (900 + 120 * Math.sin(TAU * 13 * t)) / SR;
       b[i] = ((((ph / TAU) % 1) * 2 - 1) * 0.35 + noise() * 0.15) * Math.min(1, t / 0.05) * Math.min(1, (dur - t) / 0.1); } return b; },
+  slidewhistle: ({ dur = 0.6, up = true } = {}) => { const b = buf(dur); let ph = 0;
+    for (let i = 0; i < b.length; i++) { const t = i / SR, x = t / dur, f = up ? 500 * 4 ** x : 2000 / 4 ** x; ph += TAU * f * (1 + 0.01 * Math.sin(TAU * 7 * t)) / SR;
+      b[i] = (Math.sin(ph) + 0.04 * noise()) * 0.45 * Math.min(1, t / 0.03) * Math.min(1, (dur - t) / 0.05); } return b; },
+  timpani: ({ dur = 1.2 } = {}) => { const b = buf(dur + 0.8);
+    for (let k = 0; k * 0.045 < dur; k++) { const x = k * 0.045 / dur, s = buf(0.6); for (let i = 0; i < s.length; i++) { const t = i / SR;
+      s[i] = (Math.sin(TAU * 98 * t) + 0.4 * Math.sin(TAU * 147 * t)) * Math.exp(-t * 4) * Math.min(1, t / 0.004); }
+      mixInto(b, s, 0.12 + 0.35 * x * x, k * 0.045); }
+    const hit = buf(0.8); for (let i = 0; i < hit.length; i++) { const t = i / SR; hit[i] = (Math.sin(TAU * 98 * t) + 0.5 * Math.sin(TAU * 147 * t)) * Math.exp(-t * 3) * Math.min(1, t / 0.003); }
+    return mixInto(b, hit, 0.9, dur); },
+  woodblock: ({ pitch = 1 } = {}) => { const b = buf(0.12); for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = Math.sin(TAU * 900 * pitch * t) * Math.exp(-t * 55); } return b; },
+  cymbal: () => { const b = buf(1.8); let prev = 0, lp = 0; for (let i = 0; i < b.length; i++) { const t = i / SR, n = noise(); lp += 0.5 * (n - prev - lp); prev = n;
+    b[i] = lp * Math.exp(-t * 2.6) * 0.8 * Math.min(1, t / 0.002); } return b; },
+  bonk: () => mixInto(sweep(420, 140, 0.25, 14), sweep(1300, 600, 0.08, 40), 0.4),
+  crack: () => mixInto(noiseBurst(0.12, 0.8, 40, true), sweep(260, 80, 0.2, 18), 0.6),
+  xylorun: ({ down = false, root = 72 } = {}) => { const b = buf(0.9); const sc = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+    sc.forEach((n, k) => mixInto(b, xylo(midi(root + (down ? sc[sc.length - 1 - k] : n))), 0.5, k * 0.045)); return b; },
+  crackle: ({ dur = 10 } = {}) => { const b = buf(dur); let lp = 0;
+    for (let i = 0; i < b.length; i++) { lp += 0.05 * (noise() - lp); b[i] = lp * 0.05; if (Math.abs(noise()) > 0.9993) { const k = Math.min(b.length - i, 60); for (let j = 0; j < k; j++) b[i + j] += noise() * 0.5 * Math.exp(-j / 9); } }
+    return b; },
   coo: () => { const b = buf(0.5); for (let i = 0; i < b.length; i++) { const t = i / SR;
     b[i] = Math.sin(TAU * (420 + 60 * Math.sin(TAU * 6 * t)) * t) * Math.sin(Math.PI * t / 0.5) * 0.5; } return b; },
   steps: ({ dur = 3, rate = 8 } = {}) => { const b = buf(dur);
@@ -170,6 +214,28 @@ export function music(spec, len) {
   for (const s of spec.sections) {
     const root = KEYS[s.key ?? spec.key ?? 'C'], dur = s.to - s.from;
     const put = (b, t, g) => { if (t >= 0 && t < dur) mixInto(out, b, g, s.from + t); };
+    if (s.style === 'fanfare' || s.style === 'tada') {
+      const ch = [0, 4, 7, 12].map(n => root + n);
+      if (s.style === 'fanfare') { [[0, 0.16], [0.18, 0.16], [0.36, 0.5]].forEach(([at, d], k) => ch.slice(0, 3).forEach(n => put(brass(midi(n + (k === 2 ? 5 : 0)), d), at, 0.18)));
+        ch.forEach(n => put(brass(midi(n), Math.max(0.6, dur - 0.7)), 0.7, 0.16)); put(tuba(midi(root - 24), dur - 0.7), 0.7, 0.4); put(SFX.cymbal(), 0.7, 0.35); }
+      else { ch.forEach(n => put(brass(midi(n), 0.14), 0, 0.17)); ch.forEach(n => put(brass(midi(n + 2), Math.max(0.8, dur - 0.25)), 0.2, 0.17));
+        put(tuba(midi(root - 22), dur - 0.2), 0.2, 0.4); put(SFX.cymbal(), 0.2, 0.4); put(kick(), 0.2, 0.7); }
+      continue;
+    }
+    if (s.style === 'saturday' || s.style === 'sneak') {
+      const sneak = s.style === 'sneak', prog = sneak ? [[0, 3, 7], [0, 3, 7], [5, 8, 12], [7, 11, 14]] : PROG.major;
+      const mel = sneak ? [0, 3, 5, 6, 7, 6, 5, 3] : [12, 16, 19, 16, 21, 19, 16, 14];
+      for (let b = 0; b * bar < dur; b++) {
+        const ch = prog[b % prog.length], t0 = b * bar;
+        for (let q = 0; q < 4; q++) put(tuba(midi(root - 24 + ch[q % 2 ? 2 : 0] - (q % 2 ? 12 : 0)), beat * (sneak ? 0.35 : 0.6)), t0 + q * beat, sneak ? 0.5 : 0.45);
+        for (let q = 0; q < 4; q++) { if (!sneak && q % 2 === 1) ch.forEach(n => put(brass(midi(root + n), beat * 0.35), t0 + q * beat, 0.1));
+          put(bongo(q % 2), t0 + q * beat + beat / 2, 0.22); put(bongo(1), t0 + q * beat + beat * 0.75, 0.12);
+          put(snare(0.08), t0 + q * beat, q % 2 ? 0.2 : 0.08); }
+        if (!sneak && b % 2 === 0) ch.forEach(n => put(brass(midi(root + n + 12), beat * 0.25, 1.3), t0, 0.12));
+        for (let e = 0; e < 8; e++) if (sneak ? e % 2 === 0 : (b % 2 || e < 6)) put(sneak ? tuba(midi(root - 12 + mel[e]), beat * 0.3) : xylo(midi(root + mel[(e + b * 3) % 8])), t0 + e * beat / 2, sneak ? 0.35 : 0.32);
+      }
+      continue;
+    }
     if (s.style === 'end') {
       [0, 4, 7, 12, 16].forEach((n, k) => put(marimba(midi(root + n), 2.2), k * 0.05, 0.35));
       put(bass(midi(root - 24), 1.8), 0, 0.6); put(kick(), 0, 0.8); put(pad([0, 4, 7].map(n => midi(root + n)), dur), 0, 0.25);

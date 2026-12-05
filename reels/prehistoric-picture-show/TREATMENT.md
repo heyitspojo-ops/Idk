@@ -2,7 +2,7 @@
 
 - **Reel:** `reels/prehistoric-picture-show/` · vertical 1080×1920 · 30 fps · about 45 s
 - **Style:** your new **1960s Saturday Morning Cartoon** style, based on the library's *Mid-century Cartoon* (midcentury-toon). It keeps that style's look and rules, with the five changes below. Once the reel is done I save it to `~/lemo-my-styles/`, so you can name it for future reels.
-- **Host:** a narrator, not a mascot. He is one held drawing in the background of the studio card (bow tie, pith helmet, pointer) and never animates. The facts carry the picture.
+- **Host:** a narrator, not a mascot (voiced by Andrew). He is one held drawing in the background of the studio card (bow tie, pith helmet, pointer) and never animates. The facts carry the picture.
 
 ## Style changes from Mid-century Cartoon
 
@@ -20,22 +20,18 @@ Everything else is the base style's: off-register colour on a broken, breathing 
 
 | # | Who | Line |
 |---|---|---|
-| 1 | Announcer | Live from sixty-six million years ago… it's THE PREHISTORIC PICTURE SHOW! |
-| 2 | Host | Hiya, fossil fans! Today: Hatzegopteryx thambema, a giant azhdarchid from late-Maastrichtian Hațeg Island! |
-| 3 | Host | Buffetaut and the gang named him in 2002, from a few skull and humerus scraps. |
-| 4 | Host | The numbers? A ten-to-twelve-metre wingspan, and a skull up to three metres long! |
-| 5 | Host | Most big azhdarchids had light, strutty skulls. Not our pal! Broad, beefy, big muscle scars, and spongy bones, not hollow! |
-| 6 | Host | And dig this: vertebra EME 315 says his neck was half as long as his cousins', and built to take a wallop! |
-| 7 | Host | No big theropods on the island, so he likely ruled the roost, stalking dwarf titanosaurs on foot. Yikes! |
-| 8 | Host | That's our show, gang! Keep digging, and see you next time on THE PREHISTORIC PICTURE SHOW! |
+| 1 | Announcer | Live from sixty-six million years ago... it's THE PREHISTORIC PICTURE SHOW! |
+| 2 | Host | Welcome, fossil fans! Today: Hatzegopteryx thambema, a giant azhdarchid pterosaur from late-Maastrichtian Hațeg Island! |
+| 3 | Host | Buffetaut and colleagues named it in 2002, from just a few skull and humerus fragments. |
+| 4 | Host | Its wingspan reached ten to twelve metres, and its skull may have been three metres long! |
+| 5 | Host | Most big azhdarchids had light, slender skulls. Not this one. Its skull was broad and heavy, with big muscle scars, and its bones were spongy inside, not hollow. |
+| 6 | Host | One neck vertebra, EME 315, shows its neck was only half as long as its cousins', and built to take heavy loads. |
+| 7 | Host | With no large predatory dinosaurs on the island, it may have been the top predator, stalking dwarf titanosaurs on foot. |
+| 8 | Host | That's our show! Keep digging, and see you next time on THE PREHISTORIC PICTURE SHOW! |
 
-Cut from your draft: "Holy smokes!", "here's the kicker", "iguanodontians" (the titanosaurs carry that beat), and "Stay curious". Say if you want any of them back; each one adds about a second.
+The script is straight and exciting, with no slang ("humdinger", "the gang", "dig this", "wallop", "Yikes" are gone).
 
-**Voices (samples in `reels/prehistoric-picture-show/samples/`):**
-- Announcer: A = Bill (old-school ad voice), B = Brian (deep).
-- Host: A = Liam (bright), B = FlixBrandon (hyped TV).
-
-My pick is **Bill + FlixBrandon**. Both read faster in the final reel than in the samples.
+**Voice:** Andrew (Fifties Announcer, mid-Atlantic accent) reads both the announcer and the host, through the vintage broadcast filter (`bucket-shared/voice/vintage.sh`: 1.5 semitones deeper, old TV speaker band, light hiss and crackle).
 
 ## Three structures I considered
 
@@ -56,8 +52,8 @@ A timpani roll and a starburst. The title card **spins in** from a dot, slams fl
 | 3 | 8.2–12.6 | Fossils | Iris through a round medallion. Skull and humerus fragments **spin** on turquoise, then settle. Tag: NAMED 2002 · BUFFETAUT, GRIGORESCU & CSIKI | Bongos; a woodblock "clack" as each scrap lands |
 | 4 | 12.6–17.4 | Numbers | **Snap zoom** onto a wingspan bar growing to 10–12 m beside a school-bus silhouette. Then a skull bar reaching 3 m beside a grown-up | Slide whistle up the bar; brass hit on "three metres" |
 | 5 | 17.4–24.4 | Skulls | **Split frame**, two colour blocks. Left: a light skull of thin struts (MOST AZHDARCHIDS). Right: a broad, beefy skull with muscle-scar marks (HATZEGOPTERYX). Round call-outs below: hollow bone vs spongy bone | A rest before "Not our pal!", then a big trombone "wah-WAH" |
-| 6 | 24.4–31.0 | Neck | Raspberry plane. Vertebra **EME 315 glows** in a call-out. Two neck silhouettes side by side: the long-necked cousin vs a neck half as long and twice as thick; "BUILT TO TAKE A WALLOP!" with a starburst | Rising vibes on the glow; a "BONK" on wallop |
-| 7 | 31.0–38.6 | Island | **Zip-pan** onto Hațeg Island: a repeating painted pan of ferns and a lake. Little dwarf titanosaurs look up nervously as Hatzegopteryx stalks in on all fours, towering over them. YIKES! pops | Tuba sneak, bongos; silence for one beat, then a cymbal on YIKES |
+| 6 | 24.4–31.0 | Neck | Raspberry plane. Vertebra **EME 315 glows** in a call-out. Two neck silhouettes side by side: the long-necked cousin vs a neck half as long and twice as thick; "BUILT TOUGH!" with a starburst | Rising vibes on the glow; a "BONK" on "heavy loads" |
+| 7 | 31.0–38.6 | Island | **Zip-pan** onto Hațeg Island: a repeating painted pan of ferns and a lake. Little dwarf titanosaurs look up nervously as Hatzegopteryx stalks in on all fours, towering over them. TOP PREDATOR! pops | Tuba sneak, bongos; silence for one beat, then a cymbal on TOP PREDATOR |
 | 8 | 38.6–45.5 | Sign-off | The host's studio, then the spinning show logo again. SEE YOU NEXT TIME!, then an iris closes on the logo | Brass finale "ta-daaa", slide whistle out |
 
 Captions: a cream caption card bottom-centre carries each line (kept above the platform UI, y ≤ 1500). Every card title, number and tag sits inside x 60–940, y 250–1500.
