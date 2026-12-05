@@ -125,7 +125,7 @@ S.island = t => {
 S.signoff = t => {
   if (t < M.logo) {
     ctx.save(); camera(t, 1, 540, 1100); bg(A['bg-studio']);
-    draw(ctx, A['hatz-wave'], 690, 1290 + hopY(t, M.popIn - 0.3, M.popIn, 320) + (t < M.popIn - 0.3 ? 900 : 0), { h: 600, flip: -1, sq: sqAt(t, M.popIn) });
+    draw(ctx, A['hatz-wave'], 795, 1290 + hopY(t, M.popIn - 0.3, M.popIn, 320) + (t < M.popIn - 0.3 ? 900 : 0), { h: 520, flip: -1, sq: sqAt(t, M.popIn) });
     pop(t, M.thatsShow, 540, 380, () => title(ctx, "THAT'S OUR SHOW!", 540, 400, 74, HB.yellow));
     ctx.restore(); return;
   }

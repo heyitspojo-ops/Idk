@@ -39,7 +39,7 @@ SINGLE = [
   ('hatz-flex.png', CEL + HZ + "Standing up on his hind legs, facing LEFT, flexing one folded wing-arm like a bodybuilder showing a big bicep, chest out, cocky grin, bulging jaw muscles." + ONE, '1024x1024', True, ['hatz-sheet.png']),
   ('hatz-tiptoe.png', CEL + HZ + "Side view facing RIGHT, sneaking on tiptoe on all fours, body hunched low, sly half-closed eyes and a sneaky grin, classic cartoon sneak pose." + ONE, '1024x1024', True, ['hatz-sheet.png']),
   ('hatz-loom.png', CEL + HZ + "Side view facing RIGHT, towering up tall on all fours, beak open in a big goofy-menacing roar, eyebrows down, looming over something small." + ONE, '1024x1024', True, ['hatz-sheet.png']),
-  ('hatz-wave.png', CEL + HZ + "Side view facing LEFT, standing on all fours, lifting one wing-arm to wave goodbye, winking one eye with a big friendly grin." + ONE, '1024x1024', True, ['hatz-sheet.png']),
+  ('hatz-wave.png', CEL + HZ + "Side view facing LEFT, winking one eye with a big friendly grin, waving goodbye. ANATOMY IS STRICT: exactly FOUR limbs in total, two folded wing-arms at the front and two hind legs at the back. One wing-arm is raised high to wave, so only THREE feet touch the ground (one front wing-hand and two hind feet). No extra legs, no extra arms, no second pair of wings." + ONE, '1024x1024', True, ['hatz-sheet.png']),
 ]
 POSES = [
   ('cousin-stand.png', CEL + "The same character as in the reference model sheet (match exactly): the skinny teal pterosaur with a very long thin neck. Side view facing RIGHT, standing up tall and prim, chin raised, a bit snooty." + ONE, '1024x1536', True, ['cousin-sheet.png']),
