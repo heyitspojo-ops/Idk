@@ -25,7 +25,11 @@ export const M = {
   graze: 36.3, stalk: [38.2, 40.0], top: 39.16, onFoot: 40.06,
   thatsShow: 42.58, logo: 44.3, nextTime: 44.66, irisOut: [47.3, 48.1],
 };
-M.hits = [M.slam, M.beak, M.island, ...M.frags, M.year, M.twelve, M.three, M.notThis, M.spongy, M.eme, M.heavy, M.top, M.logo + 0.35];
+// cartoon business (Saturday-morning cut)
+Object.assign(M, { fly: [0.9, 2.1], alive: 7.44, stretch: 9.12, whip: 10.1, paper: [13.45, 14.95], walkIn: [16.6, 16.95], closeUp: 19.3, scare: 20.62,
+  hopOn: [25.0, 25.3], flex: 27.44, xray: 28.06, xrayNeck: [30.7, 33.3], halfSign: 33.6, rocks: [34.85, 35.3], sneak: [37.6, 38.9], run: 40.1, popIn: 42.62, wink: 45.9 });
+// camera shake / bump on these
+M.hits = [M.slam, M.beak, M.alive, ...M.frags, M.paper[0] + 0.35, M.twelve, M.scare, M.hopOn[1], M.flex, M.eme, 35.1, M.rocks[1], M.top, M.run, M.popIn, M.logo + 0.35];
 
 // caption chunks [start, text]; each holds until the next one (or its own end)
 export const CAPS = [
