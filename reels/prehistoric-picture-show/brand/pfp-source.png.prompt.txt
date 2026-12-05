@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: ['reels/prehistoric-picture-show/art/hatz-sheet.png']
+
+Profile picture for a social media account called The Prehistoric Picture Show, in classic late-1960s/early-1970s American Saturday-morning TV cartoon style: clean even black ink outlines, flat cel colours, one shadow tone. The same character as in the reference model sheet (match design, colours, head, beak, red crest and eyebrows exactly): Hatzegopteryx the orange pterosaur, head and shoulders, facing the viewer at a three-quarter angle, big friendly grin, one eye winking, bold and readable at tiny sizes. Centred so it still works when cropped to a circle, generous margin around the head. Background: a flat deep-purple circle of night sky with a big cream full moon behind his head and a vintage 1960s TV-screen vignette. No text, no letters, no border.
