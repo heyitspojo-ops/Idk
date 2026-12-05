@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. Seaside cliffs on a prehistoric island on a bright afternoon: blue sea and distant rocky islets, a few cycad trees, a wide flat grassy-rocky clifftop ledge across the lower third, open sky above.

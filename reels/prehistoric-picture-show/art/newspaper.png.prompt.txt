@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. A single folded old-fashioned newspaper front page seen straight on, cream paper, with a big empty white rectangle across the top half where the headline goes, columns of tiny grey squiggle lines below, a small blank picture box. No readable words at all. Prop only. Transparent background.

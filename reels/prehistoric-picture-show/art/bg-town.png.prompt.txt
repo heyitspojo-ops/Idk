@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. A sunny 1960s American small-town street in the daytime: pastel houses with pointed roofs, a few round trees, blue sky with puffy clouds, a sidewalk and a wide empty asphalt road across the lower third.

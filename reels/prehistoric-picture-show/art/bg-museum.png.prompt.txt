@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. A natural-history museum hall at night: tall marble columns, green-grey walls, dramatic spotlight beams from above, polished wooden floor; two empty marble display pedestals standing in the lower third, one on the left and one on the right, with a clear gap between them.

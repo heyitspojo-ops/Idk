@@ -1,0 +1,56 @@
+# Art list for the Prehistoric Picture Show (OpenAI images via bucket-shared/image/gen.py). Run from the repo root:
+#   python3 reels/prehistoric-picture-show/art/make_art.py      (cached: existing files are skipped)
+import subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+A = 'reels/prehistoric-picture-show/art/'
+CEL = ("Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black "
+       "outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. ")
+ONE = " Single character, full figure unless stated, transparent background, no ground shadow, no text, no border."
+BG = ("Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft "
+      "brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. ")
+HZ = ("The same character as in the reference model sheet (match design, colours, head, beak, crest, eyebrows exactly): Hatzegopteryx the "
+      "pterosaur. Anatomy: VERY SHORT, THICK, muscular neck; big heavy head close to the shoulders; beefy stocky body. ")
+def job(name, prompt, size='1024x1024', transparent=True, ref=None):
+    cmd = ['python3', 'bucket-shared/image/gen.py', prompt, A + name, '--size', size] + (['--transparent'] if transparent else []) + (sum([['--ref', A + r] for r in ref], []) if ref else [])
+    r = subprocess.run(cmd, capture_output=True, text=True); return f'{name}: {(r.stdout + r.stderr).strip()[-200:]}'
+SHEETS = [
+  ('cousin-sheet.png', CEL + "Character model sheet on plain white: an ORIGINAL cartoon character, a skinny, lanky, nervous giant pterosaur (generic azhdarchid like Quetzalcoatlus): teal-blue body, very long thin giraffe-like neck, small head with a long thin pale-yellow beak, spindly long legs, worried eyebrows, big eyes. Three views: side view standing facing right, front view, scared pose. No text.", '1536x1024', False, None),
+  ('titano-sheet.png', CEL + "Character model sheet on plain white: an ORIGINAL cartoon character, a small, cute, chubby dwarf titanosaur (long-necked sauropod dinosaur, but pony-sized), soft green with lighter belly, round body, short stumpy legs, medium neck, round head with big innocent eyes. Three views: side view standing facing left, grazing with head down, scared looking up with sweat drops. No text.", '1536x1024', False, None),
+  ('mailman-stand.png', CEL + "An ORIGINAL cartoon character: a tall, gangly 1960s small-town mailman in a blue uniform and cap, bushy mustache, big nose, mail bag on his hip, holding the metal case of a yellow tape measure out in front of him with one hand, standing side view facing RIGHT, curious expression." + ONE, '1024x1536', True, None),
+]
+SINGLE = [
+  ('bg-studio.png', BG + "A 1960s children's TV science show set dressed like a cosy natural-history museum at night: warm spotlight, velvet curtains at the edges, wooden floor, an empty marble pedestal in the centre-right of the lower third, a big framed painting of a green tropical island in a blue sea on the back wall (upper right). On the far left, standing still in the background, the show's host: a cheerful middle-aged TV science host in a khaki pith helmet, round glasses, red bow tie and tweed jacket, holding a wooden pointer. He is part of the background painting.", '1024x1536', False, None),
+  ('bg-museum.png', BG + "A natural-history museum hall at night: tall marble columns, green-grey walls, dramatic spotlight beams from above, polished wooden floor; two empty marble display pedestals standing in the lower third, one on the left and one on the right, with a clear gap between them.", '1024x1536', False, None),
+  ('bg-dig.png', BG + "A fossil dig site on a hillside at dusk on a prehistoric-looking island: purple and orange sky, rocky hills, a canvas tent on the right, a glowing oil lantern on a crate on the left, a shovel stuck in a mound of dirt, a freshly dug open pit in the centre of the lower third, flat dirt ground around it.", '1024x1536', False, None),
+  ('bg-town.png', BG + "A sunny 1960s American small-town street in the daytime: pastel houses with pointed roofs, a few round trees, blue sky with puffy clouds, a sidewalk and a wide empty asphalt road across the lower third.", '1024x1536', False, None),
+  ('bg-cliff.png', BG + "Seaside cliffs on a prehistoric island on a bright afternoon: blue sea and distant rocky islets, a few cycad trees, a wide flat grassy-rocky clifftop ledge across the lower third, open sky above.", '1024x1536', False, None),
+  ('bg-jungle.png', BG + "A prehistoric island jungle clearing at sunset: orange-pink-purple sky, a smoking volcano in the distance, layered dark green jungle, giant ferns and cycads at the edges, a wide flat sandy clearing across the lower third.", '1024x1536', False, None),
+  ('bus.png', CEL + "A classic yellow 1960s American school bus, side view facing right, rounded nose, black stripes, windows, big black tyres. Prop only, no people. Transparent background, no ground shadow, no text.", '1536x1024', True, None),
+  ('fossils.png', CEL + "Four separate fossil bone fragments laid out in a row with clear gaps between them: three jagged chunks of a skull (cream bone colour with cracks) and one long arm bone (a humerus with knobby ends). Props only. Transparent background, no shadow, no text.", '1536x1024', True, None),
+  ('boulder.png', CEL + "A single round grey cartoon boulder with cracks and a highlight. Prop only. Transparent background, no shadow, no text.", '1024x1024', True, None),
+  ('xray.png', CEL + "A glowing blue X-ray viewing screen in a chunky retro metal frame, showing one big chunky neck vertebra bone glowing white in the middle. Prop only. Transparent background outside the frame, no text.", '1024x1536', True, None),
+  ('lens-hollow.png', CEL + "A big round magnifying glass (brass rim, wooden handle pointing down-left) showing inside the lens a cross-section of a HOLLOW bone: a thin bone ring around an empty dark centre. Prop only. Transparent background, no text.", '1024x1024', True, None),
+  ('lens-spongy.png', CEL + "A big round magnifying glass (brass rim, wooden handle pointing down-right) showing inside the lens a cross-section of a SPONGY bone: a thick bone ring filled with a honeycomb of small holes. Prop only. Transparent background, no text.", '1024x1024', True, None),
+  ('newspaper.png', CEL + "A single folded old-fashioned newspaper front page seen straight on, cream paper, with a big empty white rectangle across the top half where the headline goes, columns of tiny grey squiggle lines below, a small blank picture box. No readable words at all. Prop only. Transparent background.", '1024x1536', True, None),
+  ('logo.png', "A 1970s Saturday-morning TV cartoon show title logo: the words \"THE PREHISTORIC PICTURE SHOW\" in big bouncy chunky hand-lettered cartoon letters, yellow-orange letters with thick black outlines and a purple drop shadow, stacked on three lines (THE / PREHISTORIC / PICTURE SHOW), with a few small bones and a footprint as decoration. Spell every word exactly. Transparent background.", '1536x1024', True, None),
+  ('hatz-spread.png', CEL + HZ + "Front view, standing on his hind legs with both wings spread wide open to the sides as far as they go, proud happy grin." + ONE, '1536x1024', True, ['hatz-sheet.png']),
+  ('hatz-head-closed.png', CEL + HZ + "Big close-up of his head and short thick neck only, side view facing LEFT, beak closed, smug confident smile, eyebrows raised. Cropped at the shoulders." + ONE, '1536x1024', True, ['hatz-sheet.png']),
+  ('hatz-head-open.png', CEL + HZ + "Big close-up of his head and short thick neck only, side view facing LEFT, beak WIDE open in a loud playful roar, showing the pink mouth, eyebrows angled. Cropped at the shoulders." + ONE, '1536x1024', True, ['hatz-sheet.png']),
+  ('hatz-flex.png', CEL + HZ + "Standing up on his hind legs, facing LEFT, flexing one folded wing-arm like a bodybuilder showing a big bicep, chest out, cocky grin, bulging jaw muscles." + ONE, '1024x1024', True, ['hatz-sheet.png']),
+  ('hatz-tiptoe.png', CEL + HZ + "Side view facing RIGHT, sneaking on tiptoe on all fours, body hunched low, sly half-closed eyes and a sneaky grin, classic cartoon sneak pose." + ONE, '1024x1024', True, ['hatz-sheet.png']),
+  ('hatz-loom.png', CEL + HZ + "Side view facing RIGHT, towering up tall on all fours, beak open in a big goofy-menacing roar, eyebrows down, looming over something small." + ONE, '1024x1024', True, ['hatz-sheet.png']),
+  ('hatz-wave.png', CEL + HZ + "Side view facing LEFT, standing on all fours, lifting one wing-arm to wave goodbye, winking one eye with a big friendly grin." + ONE, '1024x1024', True, ['hatz-sheet.png']),
+]
+POSES = [
+  ('cousin-stand.png', CEL + "The same character as in the reference model sheet (match exactly): the skinny teal pterosaur with a very long thin neck. Side view facing RIGHT, standing up tall and prim, chin raised, a bit snooty." + ONE, '1024x1536', True, ['cousin-sheet.png']),
+  ('cousin-scared.png', CEL + "The same character as in the reference model sheet (match exactly): the skinny teal pterosaur with a very long thin neck. Side view facing RIGHT, shocked: eyes huge, eyebrows up, beak dropped open, knees knocking." + ONE, '1024x1536', True, ['cousin-sheet.png']),
+  ('cousin-crumpled.png', CEL + "The same character as in the reference model sheet (match exactly): the skinny teal pterosaur. Side view facing RIGHT, his long thin neck squashed down like a crumpled accordion, head pushed down onto his shoulders, dizzy swirly eyes, little stars circling his head." + ONE, '1024x1024', True, ['cousin-sheet.png']),
+  ('titano-graze.png', CEL + "The same character as in the reference model sheet (match exactly): the small chubby green dwarf titanosaur. Side view facing LEFT, calmly grazing with head lowered to nibble a fern, eyes half closed, content." + ONE, '1024x1024', True, ['titano-sheet.png']),
+  ('titano-scared.png', CEL + "The same character as in the reference model sheet (match exactly): the small chubby green dwarf titanosaur. Side view facing LEFT, head raised looking UP in terror, huge eyes, sweat drops flying, trembling." + ONE, '1024x1024', True, ['titano-sheet.png']),
+  ('titano-run.png', CEL + "The same character as in the reference model sheet (match exactly): the small chubby green dwarf titanosaur. Side view facing RIGHT, running away in panic, legs a spinning cartoon blur wheel, body stretched forward, terrified face, speed lines behind." + ONE, '1024x1024', True, ['titano-sheet.png']),
+  ('mailman-jump.png', CEL + "The same character as in the reference image (match exactly): the gangly mailman. Leaping straight up in the air in a classic cartoon scare take, arms flailing up, eyes huge, hair standing on end, cap flying off, his shoes left behind on the ground, facing RIGHT." + ONE, '1024x1536', True, ['mailman-stand.png']),
+]
+with ThreadPoolExecutor(8) as ex:
+    for r in ex.map(lambda j: job(*j), SHEETS + SINGLE): print(r, flush=True)
+with ThreadPoolExecutor(7) as ex:
+    for r in ex.map(lambda j: job(*j), POSES): print(r, flush=True)

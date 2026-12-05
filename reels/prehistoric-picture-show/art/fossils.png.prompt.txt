@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. Four separate fossil bone fragments laid out in a row with clear gaps between them: three jagged chunks of a skull (cream bone colour with cracks) and one long arm bone (a humerus with knobby ends). Props only. Transparent background, no shadow, no text.

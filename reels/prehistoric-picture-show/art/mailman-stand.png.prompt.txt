@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. An ORIGINAL cartoon character: a tall, gangly 1960s small-town mailman in a blue uniform and cap, bushy mustache, big nose, mail bag on his hip, holding the metal case of a yellow tape measure out in front of him with one hand, standing side view facing RIGHT, curious expression. Single character, full figure unless stated, transparent background, no ground shadow, no text, no border.

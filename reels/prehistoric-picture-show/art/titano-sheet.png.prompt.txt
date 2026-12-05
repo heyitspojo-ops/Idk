@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. Character model sheet on plain white: an ORIGINAL cartoon character, a small, cute, chubby dwarf titanosaur (long-necked sauropod dinosaur, but pony-sized), soft green with lighter belly, round body, short stumpy legs, medium neck, round head with big innocent eyes. Three views: side view standing facing left, grazing with head down, scared looking up with sweat drops. No text.

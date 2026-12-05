@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. A fossil dig site on a hillside at dusk on a prehistoric-looking island: purple and orange sky, rocky hills, a canvas tent on the right, a glowing oil lantern on a crate on the left, a shovel stuck in a mound of dirt, a freshly dug open pit in the centre of the lower third, flat dirt ground around it.

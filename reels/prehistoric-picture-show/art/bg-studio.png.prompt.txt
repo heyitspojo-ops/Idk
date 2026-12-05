@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. A 1960s children's TV science show set dressed like a cosy natural-history museum at night: warm spotlight, velvet curtains at the edges, wooden floor, an empty marble pedestal in the centre-right of the lower third, a big framed painting of a green tropical island in a blue sea on the back wall (upper right). On the far left, standing still in the background, the show's host: a cheerful middle-aged TV science host in a khaki pith helmet, round glasses, red bow tie and tweed jacket, holding a wooden pointer. He is part of the background painting.

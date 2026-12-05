@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Classic late-1960s/early-1970s American Saturday-morning TV cartoon style (limited TV animation era): clean hand-inked black outlines of even weight, flat cel colours with one simple shadow tone, big expressive eyes, appealing rounded shapes. A classic yellow 1960s American school bus, side view facing right, rounded nose, black stripes, windows, big black tyres. Prop only, no people. Transparent background, no ground shadow, no text.

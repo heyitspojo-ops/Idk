@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+Background painting for a late-1960s/early-1970s American Saturday-morning TV cartoon: painted gouache/poster-colour look with soft brush texture, stylised shapes, limited palette, no outlines, flat graphic depth layers. Vertical composition. No text, no letters. A prehistoric island jungle clearing at sunset: orange-pink-purple sky, a smoking volcano in the distance, layered dark green jungle, giant ferns and cycads at the edges, a wide flat sandy clearing across the lower third.

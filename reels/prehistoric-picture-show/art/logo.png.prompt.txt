@@ -1,0 +1,4 @@
+model: gpt-image-2.6-sunburst
+refs: []
+
+A 1970s Saturday-morning TV cartoon show title logo: the words "THE PREHISTORIC PICTURE SHOW" in big bouncy chunky hand-lettered cartoon letters, yellow-orange letters with thick black outlines and a purple drop shadow, stacked on three lines (THE / PREHISTORIC / PICTURE SHOW), with a few small bones and a footprint as decoration. Spell every word exactly. Transparent background.
